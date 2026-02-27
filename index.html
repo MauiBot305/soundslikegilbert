@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundsLikeGilbert | DJ &amp; Personality | Miami South Beach</title>
+  <meta name="description" content="Gilbert - DJ, host, and nightlife personality at Azteca, Miami South Beach. Bookings, events, and mixes.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwindcss.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: { pink: '#ff2d9b', blue: '#00f0ff', purple: '#b026ff' },
+            dark: { 900: '#0a0a0a', 800: '#111111', 700: '#1a1a1a' }
+          },
+          fontFamily: {
+            display: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', system-ui, sans-serif; }
+    body { background: #0a0a0a; }
+
+    /* Neon glow */
+    .neon-text { text-shadow: 0 0 20px rgba(255,45,155,0.5), 0 0 40px rgba(255,45,155,0.2); }
+    .neon-blue { text-shadow: 0 0 20px rgba(0,240,255,0.5), 0 0 40px rgba(0,240,255,0.2); }
+
+    /* Gradient border */
+    .gradient-border {
+      border-image: linear-gradient(135deg, #ff2d9b, #00f0ff) 1;
+    }
+
+    /* Fade-in animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero parallax overlay */
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(10,10,10,0.7), rgba(10,10,10,0.4)),
+                  url('https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=1920&q=80') center/cover no-repeat;
+    }
+
+    /* Gallery hover */
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #ff2d9b; border-radius: 3px; }
+
+    /* Nav blur */
+    .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="text-white antialiased">
+
+  <!-- Navigation -->
+  <nav id="nav" class="fixed top-0 w-full z-50 nav-blur bg-dark-900/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="text-xl font-black tracking-tight">
+        <span class="text-neon-pink">SOUNDS</span><span class="text-white">LIKE</span><span class="text-neon-blue">GILBERT</span>
+      </a>
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <a href="#about" class="hover:text-neon-pink transition">About</a>
+        <a href="#events" class="hover:text-neon-pink transition">Events</a>
+        <a href="#music" class="hover:text-neon-pink transition">Music</a>
+        <a href="#gallery" class="hover:text-neon-pink transition">Gallery</a>
+        <a href="#contact" class="px-5 py-2 bg-neon-pink/10 border border-neon-pink/40 rounded-full hover:bg-neon-pink/20 transition text-neon-pink">Book Now</a>
+      </div>
+      <!-- Mobile Toggle -->
+      <button id="menuBtn" class="md:hidden text-white" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden px-6 pb-4 space-y-3 text-sm font-medium text-gray-300">
+      <a href="#about" class="block hover:text-neon-pink">About</a>
+      <a href="#events" class="block hover:text-neon-pink">Events</a>
+      <a href="#music" class="block hover:text-neon-pink">Music</a>
+      <a href="#gallery" class="block hover:text-neon-pink">Gallery</a>
+      <a href="#contact" class="block text-neon-pink">Book Now</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero" class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent"></div>
+    <div class="relative text-center px-6 space-y-6">
+      <p class="text-neon-blue text-sm md:text-base font-semibold tracking-[0.3em] uppercase neon-blue">Miami South Beach</p>
+      <h1 class="text-6xl md:text-8xl lg:text-9xl font-black tracking-tight leading-none">
+        <span class="neon-text">GILBERT</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-300 max-w-xl mx-auto font-light">DJ &middot; Host &middot; Nightlife Personality</p>
+      <p class="text-sm text-gray-500 font-medium tracking-wider uppercase">Resident at Azteca &middot; South Beach</p>
+      <div class="flex justify-center gap-4 pt-4">
+        <a href="#music" class="px-8 py-3 bg-neon-pink text-white font-semibold rounded-full hover:shadow-[0_0_30px_rgba(255,45,155,0.4)] transition-all duration-300">Listen Now</a>
+        <a href="#contact" class="px-8 py-3 border border-white/20 rounded-full hover:border-neon-blue hover:text-neon-blue transition-all duration-300">Get in Touch</a>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-24 md:py-32">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-up">
+        <img src="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=600&q=80" alt="Gilbert DJ" class="rounded-2xl shadow-2xl shadow-neon-pink/10 w-full object-cover aspect-[3/4]">
+      </div>
+      <div class="fade-up space-y-6">
+        <p class="text-neon-pink text-sm font-semibold tracking-[0.2em] uppercase">The Story</p>
+        <h2 class="text-4xl md:text-5xl font-black leading-tight">Born for the<br><span class="text-neon-blue">Night</span></h2>
+        <p class="text-gray-400 leading-relaxed">Gilbert isn't just a DJ — he's the heartbeat of Miami South Beach after dark. From the neon-soaked streets of Ocean Drive to the exclusive VIP rooms of Azteca, he's spent over a decade curating the soundtrack to Miami's most unforgettable nights.</p>
+        <p class="text-gray-400 leading-relaxed">Known for seamlessly blending Latin rhythms, house, reggaeton, and hip-hop, Gilbert reads a room like no one else. Whether it's a packed Saturday night or an intimate rooftop set, every performance is an experience.</p>
+        <div class="flex gap-8 pt-4">
+          <div>
+            <p class="text-3xl font-black text-neon-pink">10+</p>
+            <p class="text-sm text-gray-500">Years in the Game</p>
+          </div>
+          <div>
+            <p class="text-3xl font-black text-neon-blue">500+</p>
+            <p class="text-sm text-gray-500">Shows Played</p>
+          </div>
+          <div>
+            <p class="text-3xl font-black text-neon-purple">50K+</p>
+            <p class="text-sm text-gray-500">Followers</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events" class="py-24 md:py-32 bg-dark-800">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center fade-up mb-16">
+        <p class="text-neon-pink text-sm font-semibold tracking-[0.2em] uppercase">What's Next</p>
+        <h2 class="text-4xl md:text-5xl font-black mt-3">Upcoming <span class="text-neon-blue">Events</span></h2>
+      </div>
+      <div class="grid gap-4 fade-up">
+        <!-- Event cards -->
+        <div class="group flex flex-col md:flex-row md:items-center justify-between bg-dark-700 rounded-xl p-6 border border-white/5 hover:border-neon-pink/30 transition-all duration-300">
+          <div class="flex items-center gap-6">
+            <div class="text-center min-w-[60px]">
+              <p class="text-2xl font-black text-neon-pink">MAR</p>
+              <p class="text-3xl font-black">08</p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold group-hover:text-neon-pink transition">Noche Latina</h3>
+              <p class="text-gray-400 text-sm">Azteca &middot; South Beach &middot; 11PM - 5AM</p>
+            </div>
+          </div>
+          <a href="#contact" class="mt-4 md:mt-0 px-6 py-2 border border-neon-pink/40 rounded-full text-neon-pink text-sm font-medium hover:bg-neon-pink/10 transition text-center">RSVP</a>
+        </div>
+
+        <div class="group flex flex-col md:flex-row md:items-center justify-between bg-dark-700 rounded-xl p-6 border border-white/5 hover:border-neon-pink/30 transition-all duration-300">
+          <div class="flex items-center gap-6">
+            <div class="text-center min-w-[60px]">
+              <p class="text-2xl font-black text-neon-pink">MAR</p>
+              <p class="text-3xl font-black">15</p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold group-hover:text-neon-pink transition">Ultra After Party</h3>
+              <p class="text-gray-400 text-sm">Azteca &middot; South Beach &middot; 2AM - 8AM</p>
+            </div>
+          </div>
+          <a href="#contact" class="mt-4 md:mt-0 px-6 py-2 border border-neon-pink/40 rounded-full text-neon-pink text-sm font-medium hover:bg-neon-pink/10 transition text-center">RSVP</a>
+        </div>
+
+        <div class="group flex flex-col md:flex-row md:items-center justify-between bg-dark-700 rounded-xl p-6 border border-white/5 hover:border-neon-pink/30 transition-all duration-300">
+          <div class="flex items-center gap-6">
+            <div class="text-center min-w-[60px]">
+              <p class="text-2xl font-black text-neon-pink">MAR</p>
+              <p class="text-3xl font-black">22</p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold group-hover:text-neon-pink transition">Frequency Fridays</h3>
+              <p class="text-gray-400 text-sm">Azteca &middot; South Beach &middot; 11PM - 4AM</p>
+            </div>
+          </div>
+          <a href="#contact" class="mt-4 md:mt-0 px-6 py-2 border border-neon-pink/40 rounded-full text-neon-pink text-sm font-medium hover:bg-neon-pink/10 transition text-center">RSVP</a>
+        </div>
+
+        <div class="group flex flex-col md:flex-row md:items-center justify-between bg-dark-700 rounded-xl p-6 border border-white/5 hover:border-neon-pink/30 transition-all duration-300">
+          <div class="flex items-center gap-6">
+            <div class="text-center min-w-[60px]">
+              <p class="text-2xl font-black text-neon-pink">APR</p>
+              <p class="text-3xl font-black">05</p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold group-hover:text-neon-pink transition">Sunset Sessions</h3>
+              <p class="text-gray-400 text-sm">Rooftop at 1 Hotel &middot; South Beach &middot; 6PM - 12AM</p>
+            </div>
+          </div>
+          <a href="#contact" class="mt-4 md:mt-0 px-6 py-2 border border-neon-pink/40 rounded-full text-neon-pink text-sm font-medium hover:bg-neon-pink/10 transition text-center">RSVP</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Music -->
+  <section id="music" class="py-24 md:py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center fade-up mb-16">
+        <p class="text-neon-pink text-sm font-semibold tracking-[0.2em] uppercase">Press Play</p>
+        <h2 class="text-4xl md:text-5xl font-black mt-3">Latest <span class="text-neon-blue">Mixes</span></h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 fade-up">
+        <div class="bg-dark-800 rounded-xl overflow-hidden border border-white/5 hover:border-neon-pink/20 transition group">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?w=400&q=80" alt="Mix" class="w-full aspect-square object-cover group-hover:opacity-80 transition">
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+              <div class="w-16 h-16 bg-neon-pink rounded-full flex items-center justify-center shadow-lg shadow-neon-pink/30">
+                <svg class="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">South Beach Nights Vol. 3</h3>
+            <p class="text-gray-500 text-sm mt-1">House &middot; Latin &middot; 62 min</p>
+          </div>
+        </div>
+
+        <div class="bg-dark-800 rounded-xl overflow-hidden border border-white/5 hover:border-neon-pink/20 transition group">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&q=80" alt="Mix" class="w-full aspect-square object-cover group-hover:opacity-80 transition">
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+              <div class="w-16 h-16 bg-neon-pink rounded-full flex items-center justify-center shadow-lg shadow-neon-pink/30">
+                <svg class="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Azteca After Hours</h3>
+            <p class="text-gray-500 text-sm mt-1">Reggaeton &middot; Hip-Hop &middot; 78 min</p>
+          </div>
+        </div>
+
+        <div class="bg-dark-800 rounded-xl overflow-hidden border border-white/5 hover:border-neon-pink/20 transition group">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1504509546545-e000b4a62425?w=400&q=80" alt="Mix" class="w-full aspect-square object-cover group-hover:opacity-80 transition">
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+              <div class="w-16 h-16 bg-neon-pink rounded-full flex items-center justify-center shadow-lg shadow-neon-pink/30">
+                <svg class="w-7 h-7 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-lg">Neon Dreams</h3>
+            <p class="text-gray-500 text-sm mt-1">Deep House &middot; Afrobeats &middot; 55 min</p>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-10 fade-up">
+        <a href="#" class="text-neon-blue hover:text-neon-pink transition text-sm font-semibold tracking-wider uppercase">View All Mixes &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="py-24 md:py-32 bg-dark-800">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center fade-up mb-16">
+        <p class="text-neon-pink text-sm font-semibold tracking-[0.2em] uppercase">The Vibes</p>
+        <h2 class="text-4xl md:text-5xl font-black mt-3">Gallery</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 fade-up">
+        <div class="gallery-item overflow-hidden rounded-xl aspect-square"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-500"></div>
+        <div class="gallery-item overflow-hidden rounded-xl aspect-square"><img src="https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=400&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-500"></div>
+        <div class="gallery-item overflow-hidden rounded-xl aspect-square"><img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-500"></div>
+        <div class="gallery-item overflow-hidden rounded-xl aspect-square"><img src="https://images.unsplash.com/photo-1571266028243-e4733b0f0bb0?w=400&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-500"></div>
+        <div class="gallery-item overflow-hidden rounded-xl aspect-square"><img src="https://images.unsplash.com/photo-1598387993441-a364f854c3e1?w=400&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-500"></div>
+        <div class="gallery-item overflow-hidden rounded-xl aspect-square"><img src="https://images.unsplash.com/photo-1504680177321-2e6a879aac86?w=400&q=80" alt="Gallery" class="w-full h-full object-cover transition duration-500"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 md:py-32">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center fade-up mb-12">
+        <p class="text-neon-pink text-sm font-semibold tracking-[0.2em] uppercase">Let's Work</p>
+        <h2 class="text-4xl md:text-5xl font-black mt-3">Book <span class="text-neon-blue">Gilbert</span></h2>
+        <p class="text-gray-400 mt-4">Private events, club residencies, festivals, brand partnerships — let's make it happen.</p>
+      </div>
+      <form class="space-y-4 fade-up" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Message Sent! ✓'; this.querySelector('button').classList.add('bg-green-600');">
+        <div class="grid md:grid-cols-2 gap-4">
+          <input type="text" placeholder="Your Name" required class="w-full bg-dark-800 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-neon-pink/50 transition">
+          <input type="email" placeholder="Email Address" required class="w-full bg-dark-800 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-neon-pink/50 transition">
+        </div>
+        <input type="text" placeholder="Event Type / Venue" class="w-full bg-dark-800 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-neon-pink/50 transition">
+        <input type="text" placeholder="Date & Location" class="w-full bg-dark-800 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-neon-pink/50 transition">
+        <textarea rows="4" placeholder="Tell me about your event..." class="w-full bg-dark-800 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-neon-pink/50 transition resize-none"></textarea>
+        <button type="submit" class="w-full py-4 bg-neon-pink text-white font-bold rounded-xl hover:shadow-[0_0_30px_rgba(255,45,155,0.4)] transition-all duration-300 text-lg">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <p class="text-xl font-black"><span class="text-neon-pink">SOUNDS</span>LIKE<span class="text-neon-blue">GILBERT</span></p>
+          <p class="text-gray-500 text-sm mt-1">Miami South Beach &middot; Azteca Resident</p>
+        </div>
+        <!-- Social Links -->
+        <div class="flex items-center gap-5">
+          <a href="https://www.instagram.com/soundslikegilbert" target="_blank" class="text-gray-400 hover:text-neon-pink transition" aria-label="Instagram">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-neon-pink transition" aria-label="SoundCloud">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M1.175 12.225c-.051 0-.094.046-.101.1l-.233 2.154.233 2.105c.007.058.05.098.101.098.05 0 .09-.04.099-.098l.255-2.105-.27-2.154c-.009-.06-.05-.1-.1-.1m-.899.828c-.06 0-.091.037-.104.094L0 14.479l.172 1.308c.013.06.045.094.104.094.057 0 .09-.037.104-.094l.209-1.308-.209-1.332c-.014-.06-.047-.094-.104-.094m1.844-1.18c-.064 0-.116.05-.122.116l-.212 2.49.212 2.397c.006.064.058.116.122.116s.114-.052.122-.116l.239-2.397-.239-2.49c-.008-.066-.058-.116-.122-.116m.898-.344c-.073 0-.129.059-.136.132l-.198 2.834.198 2.453c.007.073.063.132.136.132.073 0 .129-.059.136-.132l.224-2.453-.224-2.834c-.007-.073-.063-.132-.136-.132m.899-.213c-.082 0-.148.066-.155.148l-.184 3.047.184 2.453c.007.08.073.148.155.148.08 0 .148-.068.153-.148l.209-2.453-.209-3.047c-.005-.082-.073-.148-.153-.148m.944-.49c-.09 0-.163.073-.168.163l-.156 3.537.156 2.439c.005.092.078.163.168.163.09 0 .163-.071.168-.163l.176-2.439-.176-3.537c-.005-.09-.078-.163-.168-.163m.928-.148c-.1 0-.18.082-.184.18l-.14 3.686.14 2.424c.004.1.084.18.184.18.098 0 .18-.08.184-.18l.159-2.424-.159-3.686c-.004-.098-.086-.18-.184-.18m.929-.086c-.108 0-.195.09-.199.197l-.126 3.772.126 2.41c.004.108.091.197.199.197.108 0 .194-.089.199-.197l.142-2.41-.142-3.772c-.005-.107-.091-.197-.199-.197m.972-.225c-.118 0-.213.098-.217.213l-.11 3.997.11 2.396c.004.116.099.213.217.213.116 0 .213-.097.215-.213l.126-2.396-.126-3.997c-.002-.115-.099-.213-.215-.213m1.065-.164c-.126 0-.227.104-.23.23l-.096 4.161.096 2.381c.003.126.104.23.23.23s.226-.104.23-.23l.108-2.381-.108-4.161c-.004-.126-.104-.23-.23-.23m1.021.077c-.135 0-.243.112-.246.246l-.082 4.038.082 2.367c.003.135.111.246.246.246.134 0 .242-.111.246-.246l.093-2.367-.093-4.038c-.004-.134-.112-.246-.246-.246m1.066-.164c-.143 0-.26.12-.261.261l-.068 4.202.068 2.351c.001.143.118.261.261.261.143 0 .26-.118.261-.261l.077-2.351-.077-4.202c-.001-.141-.118-.261-.261-.261m1.064-.218c-.152 0-.276.127-.277.277l-.054 4.42.054 2.337c.001.151.125.277.277.277.152 0 .276-.126.277-.277l.061-2.337-.061-4.42c-.001-.15-.125-.277-.277-.277m1.108-.107c-.162 0-.294.135-.295.295l-.04 4.527.04 2.322c.001.16.133.295.295.295.16 0 .294-.135.295-.295l.045-2.322-.045-4.527c-.001-.16-.135-.295-.295-.295m1.152-.01c-.17 0-.309.14-.31.31l-.025 4.537.025 2.308c.001.17.14.31.31.31.169 0 .309-.14.31-.31l.029-2.308-.029-4.537c-.001-.17-.141-.31-.31-.31m1.107.27c-.179 0-.325.149-.325.326l-.011 4.241.011 2.294c0 .177.146.325.325.325.178 0 .325-.148.325-.325l.013-2.294-.013-4.241c0-.177-.147-.326-.325-.326m1.121-.503c-.024-.003-.048-.003-.073-.003-.18 0-.338.132-.362.318l-.011 4.753.011 2.272c.024.188.182.318.362.318.025 0 .049 0 .073-.003.165-.024.291-.168.291-.341v-.002l.012-2.244-.012-4.752c0-.174-.126-.317-.291-.341m1.186-.088c-.035-.009-.071-.009-.108-.009-.193 0-.36.149-.377.348v4.877l.008 2.182v.004c.011.117.073.221.168.286.056.037.121.058.191.058.037 0 .073-.005.108-.014.162-.037.281-.185.281-.357V8.174c0-.174-.119-.322-.281-.357"/></svg>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-neon-pink transition" aria-label="Spotify">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-neon-pink transition" aria-label="YouTube">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+        </div>
+      </div>
+      <p class="text-center text-gray-600 text-xs mt-8">&copy; 2026 SoundsLikeGilbert. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Nav background on scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav');
+      nav.classList.toggle('shadow-lg', window.scrollY > 50);
+    });
+  </script>
+</body>
+</html>
